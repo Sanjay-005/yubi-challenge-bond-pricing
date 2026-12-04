@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: yubi-bond-pricing-engine
+  datasource:
+    url: jdbc:h2:mem:yubibonds;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+yubi:
+  pricing:
+    evaluation-mode: false
+    batch-threads: 0
